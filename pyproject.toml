@@ -38,4 +38,4 @@ packages = ["ovos_build_buddy_plugin_ikea"]
 ovos_build_buddy_plugin_ikea = ""
 
 [tool.setuptools.package-data]
-ovos_build_buddy_plugin_ikea = ["*.png", "*.svg"]
+ovos_build_buddy_plugin_ikea = ["*.png"]

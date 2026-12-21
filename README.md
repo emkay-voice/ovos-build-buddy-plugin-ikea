@@ -1,4 +1,4 @@
-# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-build-buddy-plugin-ikea/main/icon.png' card_color='#9E9D24' width='50' height='50' style='vertical-align:bottom'/> Build Buddy – IKEA
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-build-buddy-plugin-ikea/main/icon.png' card_color='#0058A3' width='50' height='50' style='vertical-align:bottom'/> Build Buddy – IKEA
 
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
@@ -41,6 +41,7 @@ Ask, share an idea or show what you made in [Store & Skills](https://github.com/
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
 
-IKEA is a trademark of Inter IKEA Systems B.V., which does not sponsor, authorise
-or endorse this plugin. Instructions are fetched from IKEA's site when used and
+IKEA and the IKEA logo are trademarks of Inter IKEA Systems B.V., which does not
+sponsor, authorise or endorse this plugin. The logo is shown only to say what this
+plugin works with, taken from [Home Assistant's brands](https://github.com/home-assistant/brands). Instructions are fetched from IKEA's site when used and
 kept only on your device.
