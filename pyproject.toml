@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-build-buddy-plugin-ikea"
+version = "0.1.0a1"
+description = "IKEA assembly instructions for Build Buddy (ovos-skill-build-buddy) - find a product, its PDFs and its safety warnings. Made for Emkay, works on any OpenVoiceOS"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "emkay", "build-buddy", "ikea", "assembly", "instructions"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-build-buddy-plugin-ikea"
+Issues = "https://github.com/emkay-voice/ovos-build-buddy-plugin-ikea/issues"
+"Build Buddy" = "https://github.com/emkay-voice/ovos-skill-build-buddy"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-build-buddy-plugin-ikea/main/icon.png"
+
+[project.entry-points."ovos.build_buddy.source"]
+ikea = "ovos_build_buddy_plugin_ikea:IkeaSource"
+
+[tool.setuptools]
+packages = ["ovos_build_buddy_plugin_ikea"]
+
+[tool.setuptools.package-dir]
+ovos_build_buddy_plugin_ikea = ""
+
+[tool.setuptools.package-data]
+ovos_build_buddy_plugin_ikea = ["*.png", "*.svg"]

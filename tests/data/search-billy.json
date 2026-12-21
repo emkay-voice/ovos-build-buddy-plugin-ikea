@@ -1,0 +1,40 @@
+{
+ "searchResultPage": {
+  "products": {
+   "main": {
+    "items": [
+     {
+      "product": {
+       "id": "00263850",
+       "name": "BILLY",
+       "typeName": "Reol",
+       "itemMeasureReferenceText": "80x28x202 cm",
+       "pipUrl": "https://www.ikea.com/dk/da/p/billy-reol-hvid-00263850/",
+       "mainImageUrl": "https://www.ikea.com/dk/da/images/products/billy-reol-hvid__1590272_pe1038911_s5.jpg"
+      }
+     },
+     {
+      "product": {
+       "id": "50263838",
+       "name": "BILLY",
+       "typeName": "Reol",
+       "itemMeasureReferenceText": "40x28x202 cm",
+       "pipUrl": "https://www.ikea.com/dk/da/p/billy-reol-hvid-50263838/",
+       "mainImageUrl": "https://www.ikea.com/dk/da/images/products/billy-reol-hvid__1590291_pe1038930_s5.jpg"
+      }
+     },
+     {
+      "product": {
+       "id": "90401932",
+       "name": "BILLY",
+       "typeName": "Reol",
+       "itemMeasureReferenceText": "80x39x202 cm",
+       "pipUrl": "https://www.ikea.com/dk/da/p/billy-reol-hvid-90401932/",
+       "mainImageUrl": "https://www.ikea.com/dk/da/images/products/billy-reol-hvid__1590325_pe1038963_s5.jpg"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
