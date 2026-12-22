@@ -21,6 +21,7 @@ where IKEA writes them in every language.
 """
 import json
 import re
+import unicodedata
 
 #: IKEA's country/language for each Emkay language. Brazil has no IKEA: Portugal's.
 MARKETS = {
@@ -127,26 +128,43 @@ class IkeaSource:
             return []
         r = self._get(page, timeout=30, headers=HEADERS)
         r.raise_for_status()
-        return instructions_in(r.text)
+        return instructions_in(r.text, product_id, page)
 
     def warnings(self, text, lang):
         return warnings_in(text, lang)
 
 
-def instructions_in(html):
-    """The assembly PDFs from an IKEA product page, in order: [{"url", "title"}]."""
-    docs = []
-    at = html.find('"assembly":')
-    if at >= 0:
+def instructions_in(html, product_id="", page=""):
+    """The assembly PDFs of this product from its IKEA page, in order: [{"url", "title"}].
+
+    The page carries those of other products too ("goes well with"), and in an order
+    that changes from one visit to the next. So only a set of documents that is the
+    product's own counts: its article number is in it, or – for a combination (an
+    "s" number), whose parts have numbers of their own – a series in its address
+    (billy-oxberg-…). None is better than a bookcase built as a towel rail.
+    """
+    number = re.sub(r"\D", "", product_id or "")
+    series = set(page.rstrip("/").rsplit("/", 1)[-1].lower().split("-"))
+    own, named = [], []
+    for m in re.finditer(r'"assembly":\s*(?={)', html):
         try:
-            data, _ = json.JSONDecoder().raw_decode(html[html.index("{", at):])
-            for a in data.get("attachments") or []:
-                if a.get("url", "").endswith(".pdf") and a["url"] not in [d["url"] for d in docs]:
-                    docs.append({"url": a["url"], "title": a.get("label", "")})
+            data, _ = json.JSONDecoder().raw_decode(html[m.end():])
         except ValueError:
-            pass
+            continue
+        papers = [a for a in data.get("attachments") or [] if a.get("url", "").endswith(".pdf")]
+        if number and number in (re.sub(r"\D", "", str(a.get("id") or "")) for a in papers):
+            own = own or papers
+        elif any(_series(a.get("label")) in series for a in papers):
+            named = named or papers
+    docs = [{"url": a["url"], "title": a.get("label", "")} for a in own or named]
     if not docs:
-        for url in re.findall(r'https://www\.ikea\.com/[^"\s]*assembly_instructions/[^"\s]*\.pdf', html):
-            if url not in [d["url"] for d in docs]:
-                docs.append({"url": url, "title": ""})
-    return docs
+        docs = [{"url": u, "title": ""} for u in re.findall(r'https://www\.ikea\.com/[^"\s]*assembly_instructions/[^"\s]*\.pdf', html)
+                if re.split("[-_]", u.rsplit("/", 1)[-1])[0].lower() in series]
+    seen = set()
+    return [d for d in docs if not (d["url"] in seen or seen.add(d["url"]))]
+
+
+def _series(label):
+    """"BILLY Reol" -> "billy", written as in an address (HJÄLPA -> hjalpa)."""
+    first = (label or "").split(" ")[0].lower()
+    return "".join(c for c in unicodedata.normalize("NFD", first) if not unicodedata.combining(c))

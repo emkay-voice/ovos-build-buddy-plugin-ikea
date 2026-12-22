@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-build-buddy-plugin-ikea"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "IKEA assembly instructions for Build Buddy (ovos-skill-build-buddy) - find a product, its PDFs and its safety warnings. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}
