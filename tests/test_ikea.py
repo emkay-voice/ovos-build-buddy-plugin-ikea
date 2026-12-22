@@ -78,7 +78,7 @@ def test_instructions_without_search_first(ikea):
 
 def test_instructions_fallback_to_links():
     html = '<a href="https://www.ikea.com/dk/da/assembly_instructions/malm__AA-1.pdf">x</a>'
-    assert instructions_in(html) == [{"url": "https://www.ikea.com/dk/da/assembly_instructions/malm__AA-1.pdf", "title": ""}]
+    assert instructions_in(html, page="https://www.ikea.com/dk/da/p/malm-kommode-1/") == [{"url": "https://www.ikea.com/dk/da/assembly_instructions/malm__AA-1.pdf", "title": ""}]
 
 
 @pytest.mark.parametrize("lang,start", [
@@ -95,3 +95,30 @@ def test_warnings_in_every_language(lang, start):
 
 def test_no_warnings():
     assert warnings_in("1\n2\n3\nBILLY", "da-DK") == []
+
+
+def _block(*papers):
+    return '"assembly":{"header":"Samlevejledning","attachments":' + json.dumps(
+        [{"id": i, "url": f"https://www.ikea.com/dk/da/assembly_instructions/{n.split()[0].lower()}__AA-1.pdf", "label": n}
+         for i, n in papers]) + "}"
+
+
+RAIL = _block(("705.986.37", "SKOGHALL Håndklædestang"))
+BILLY = _block(("002.638.50", "BILLY Reol"))
+
+
+@pytest.mark.parametrize("html", [RAIL + BILLY, BILLY + RAIL])
+def test_only_the_products_own_instructions(html):
+    """The page has other products' too, in an order that changes: a bookcase isn't built as a towel rail."""
+    got = instructions_in("{" + html + "}", "00263850", "https://www.ikea.com/dk/da/p/billy-reol-hvid-00263850/")
+    assert [d["title"] for d in got] == ["BILLY Reol"]
+
+
+def test_a_combination_has_its_parts():
+    both = _block(("002.638.50", "BILLY Reol"), ("502.755.58", "OXBERG Panel-/vitrinelåge"))
+    got = instructions_in(RAIL + both, "s69281776", "https://www.ikea.com/dk/da/p/billy-oxberg-reol-s69281776/")
+    assert [d["title"] for d in got] == ["BILLY Reol", "OXBERG Panel-/vitrinelåge"]
+
+
+def test_none_of_its_own_is_none():
+    assert instructions_in(RAIL, "00263850", "https://www.ikea.com/dk/da/p/billy-reol-hvid-00263850/") == []
